@@ -8,6 +8,7 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.PropertyReader;
 
 import java.util.Properties;
 
@@ -21,7 +22,8 @@ public class BaseClassical {
 //        prop = new Properties();
 //        prop.load(getClass().getClassLoader().getResourceAsStream("config.properties"));
 
-        String browser = "chrome";
+        String browser = PropertyReader.get("browser");
+
         launchBrowser(browser);
     }
 
@@ -53,7 +55,7 @@ public class BaseClassical {
         } else {
             System.out.println("Browser not recognized");
         }
-        driver.get("https://practicetestautomation.com/practice-test-login/");
+        driver.get(PropertyReader.get("base.url"));
         return driver;
     }
 }

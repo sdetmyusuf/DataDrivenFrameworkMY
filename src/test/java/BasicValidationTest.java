@@ -12,6 +12,10 @@ public class BasicValidationTest extends BaseClassical {
     }
 
     @Test
+    public void loginWithStudentTest() {
+        basicValidation.loginWithStudent("student", "Password123");
+    }
+    @Test
     public void testValidateDescription() {
         basicValidation.validateDescription();
     }
